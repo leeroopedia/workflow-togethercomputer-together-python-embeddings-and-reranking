@@ -1,0 +1,40 @@
+# Default configuration for Embeddings & Reranking workflow
+# Override via CLI flags or by passing a custom config file
+
+# Together AI client settings
+client:
+  # API key (can also be set via TOGETHER_API_KEY env var)
+  api_key: null
+  # Base URL for the API
+  base_url: "https://api.together.xyz/v1/"
+  # Request timeout in seconds
+  timeout: 60.0
+  # Maximum number of retries
+  max_retries: 3
+
+# Embedding generation settings
+embeddings:
+  # Model to use for embeddings
+  model: "togethercomputer/m2-bert-80M-8k-retrieval"
+  # Maximum batch size for embedding requests
+  batch_size: 64
+
+# Reranking settings
+reranking:
+  # Model to use for reranking
+  model: "Salesforce/Llama-Rank-V1"
+  # Number of top results to return (null = return all)
+  top_n: 5
+  # Include document content in rerank response
+  return_documents: true
+  # Minimum relevance score threshold (results below this are filtered out)
+  relevance_threshold: 0.0
+
+# Text preprocessing settings
+preprocessing:
+  # Replace newlines with spaces
+  replace_newlines: true
+  # Strip leading/trailing whitespace
+  strip_whitespace: true
+  # Remove empty texts from input
+  remove_empty: true
